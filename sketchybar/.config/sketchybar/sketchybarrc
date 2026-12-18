@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# SketchyBar config. Lives in ~/dotfiles/sketchybar; ~/.config/sketchybar is a symlink to it.
+# Runs as a launchd service: `brew services restart sketchybar` (auto-restarts if it crashes).
+# Reference: https://felixkratz.github.io/SketchyBar/
+
+source "$CONFIG_DIR/colors.sh"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+APP_FONT="sketchybar-app-font:Regular:15.0"
+
+##### Bar #####
+sketchybar --bar \
+  position=top \
+  topmost=window \
+  height=30 \
+  margin=8 \
+  y_offset=1 \
+  padding_left=5 \
+  padding_right=5 \
+  corner_radius=20 \
+  blur_radius=0 \
+  color=0x00000000
+
+##### Defaults for every item #####
+default=(
+  padding_left=5
+  padding_right=5
+  icon.font="JetBrainsMono Nerd Font Mono:Bold:17.0"
+  label.font="JetBrainsMono Nerd Font Mono:Bold:14.0"
+  icon.color=$TEXT
+  label.color=$TEXT
+  icon.padding_left=4
+  icon.padding_right=4
+  label.padding_left=4
+  label.padding_right=4
+)
+sketchybar --default "${default[@]}"
+
+##### Events sent by AeroSpace (see ~/.config/aerospace/aerospace.toml) #####
+sketchybar --add event aerospace_workspace_change \
+           --add event aerospace_windows_change \
+           --add event aerospace_mode_change
+
+##### AeroSpace mode badge (visible only outside the main mode) #####
+sketchybar --add item mode left \
+           --set mode drawing=off \
+                 icon.drawing=off \
+                 label.color=$ON_ACCENT \
+                 background.color=$BADGE \
+                 background.corner_radius=8 \
+                 background.height=22 \
+                 script="$PLUGIN_DIR/mode.sh" \
+           --subscribe mode aerospace_mode_change
+
+##### Workspaces 1-10 (match persistent-workspaces in aerospace.toml) #####
+# Created statically so the bar works even if it starts before AeroSpace at login.
+# Empty, unfocused workspaces are hidden; each shows icons of its apps.
+for sid in 1 2 3 4 5 6 7 8 9 10; do
+  sketchybar --add item space.$sid left \
+             --set space.$sid \
+                   icon="$sid" \
+                   icon.font="JetBrainsMono Nerd Font Mono:Bold:14.0" \
+                   icon.padding_left=8 \
+                   icon.padding_right=4 \
+                   label.font="$APP_FONT" \
+                   label.padding_left=0 \
+                   label.padding_right=8 \
+                   label.y_offset=-1 \
+                   background.color=$SURFACE \
+                   background.corner_radius=6 \
+                   background.height=22 \
+                   background.drawing=on \
+                   padding_left=3 \
+                   padding_right=3 \
+                   click_script="aerospace workspace $sid"
+done
+
+# One hidden controller updates all workspace items in a single sketchybar call.
+sketchybar --add item aerospace_ctl left \
+           --set aerospace_ctl drawing=off script="$PLUGIN_DIR/aerospace.sh" \
+           --subscribe aerospace_ctl aerospace_workspace_change aerospace_windows_change \
+                                     front_app_switched system_woke display_change
+
+##### Front app #####
+sketchybar --add item workspace_app_gap left \
+           --set workspace_app_gap width=14 label.drawing=off icon.drawing=off background.drawing=off
+
+sketchybar --add item chevron left \
+           --set chevron icon=$'\xef\x81\x94' label.drawing=off padding_left=6 padding_right=0 \
+           --add item front_app left \
+           --set front_app icon.font="$APP_FONT" icon.y_offset=-1 script="$PLUGIN_DIR/front_app.sh" \
+           --subscribe front_app front_app_switched
+
+##### Right side #####
+sketchybar --add item clock right \
+           --set clock update_freq=10 icon.drawing=off \
+                 script="$PLUGIN_DIR/clock.sh" \
+                 click_script="open -a Calendar" \
+           --add item volume right \
+           --set volume script="$PLUGIN_DIR/volume.sh" \
+           --subscribe volume volume_change mouse.clicked mouse.scrolled \
+           --add item battery right \
+           --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
+                 click_script="open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'" \
+           --subscribe battery system_woke power_source_change
+
+##### Floating islands (each bracket draws one rounded background) #####
+# Each island blurs what's behind it (the bar itself stays clear, so gaps between islands are untouched)
+island=(background.color=$BAR_BG blur_radius=$BAR_BLUR background.corner_radius=12 background.height=25)
+sketchybar --add bracket workspaces '/space\..*/' \
+           --set workspaces "${island[@]}" background.height=28 \
+           --add bracket app_island chevron front_app \
+           --set app_island "${island[@]}" \
+           --add bracket status_island clock volume battery \
+           --set status_island "${island[@]}"
+
+##### Run every script once so items have values immediately #####
+sketchybar --update
+
+##### Native menu bar on hover #####
+# Kill any previous copy first: this file runs again on every reload.
+# Start it 1 s later, once the bar has finished loading; otherwise its startup check
+# can query SketchyBar mid-reload and warn "Could not read topmost value".
+pkill -x sketchybar-toggle 2>/dev/null
+(sleep 1; sketchybar-toggle --trigger-zone 10 --menu-bar-height 50 --debounce 150) &

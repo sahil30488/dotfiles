@@ -1,0 +1,31 @@
+#!/bin/bash
+# Global pre-commit hook (enabled via `git config --global core.hooksPath ~/dotfiles/git/hooks`).
+# 1. Scans the staged changes for secrets with gitleaks; blocks the commit if any are found.
+# 2. Then runs the repo's own .git/hooks/pre-commit, if it has one (hooksPath would otherwise skip it).
+#
+# False positive?  Add `gitleaks:allow` in a comment on that line, or put the finding's
+# fingerprint in a .gitleaksignore file at the repo root.  Skip all hooks once: git commit --no-verify
+set -euo pipefail
+
+# GUI git clients may not have Homebrew on PATH.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-commit: gitleaks is not installed, so the commit is blocked (fail closed)." >&2
+    echo "Install it with: brew install gitleaks   (or bypass once with: git commit --no-verify)" >&2
+    exit 1
+fi
+
+if ! gitleaks git --pre-commit --staged --redact --no-banner --verbose; then
+    echo "" >&2
+    echo "pre-commit: gitleaks found a possible secret in the staged changes (shown redacted above). Commit blocked." >&2
+    echo "Remove it, keep it in an ignored .env file instead, and rotate it if it was ever pushed." >&2
+    exit 1
+fi
+
+# Build the path from the real .git dir: `git rev-parse --git-path hooks/...` follows
+# core.hooksPath and would point back at this script (infinite exec loop).
+local_hook="$(git rev-parse --path-format=absolute --git-common-dir)/hooks/pre-commit"
+if [ -x "$local_hook" ] && ! [ "$local_hook" -ef "$0" ]; then
+    exec "$local_hook" "$@"
+fi

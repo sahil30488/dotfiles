@@ -1,0 +1,84 @@
+# Terminal-first yazi: every common file type previews in the right pane and
+# opens (Enter) in a terminal app. The GUI app stays in the Open-with menu (Shift+O).
+# Docs: https://yazi-rs.github.io/docs/configuration/yazi (checked against v26.9.1)
+#
+# Rules match top-down, first match wins. Office files are matched by extension
+# (url), not MIME: macOS `file` reports .docx/.pptx as application/octet-stream.
+
+[mgr]
+# Most recently modified first (for mtime, the non-reversed order is oldest first).
+# Directories still come first (sort_dir_first defaults to true). Use ",a" etc. to
+# re-sort temporarily in a session.
+sort_by      = "mtime"
+sort_reverse = true
+linemode     = "mtime"  # show each file's modified time on the right
+
+[opener]
+# block = true: yazi hands the terminal to the app and returns when it exits.
+play-term = [
+	{ run = "mpv --vo=kitty --really-quiet %s", block = true, desc = "Play in terminal (mpv)", for = "unix" },
+]
+audio-term = [
+	{ run = "mpv --no-video %s", block = true, desc = "Play audio in terminal (mpv)", for = "unix" },
+]
+pdf-term = [
+	# -p 10: prerender only 10 pages around the current one (default is all pages,
+	# which is slow and memory-heavy on large PDFs).
+	{ run = "tdf -p 10 %s1", block = true, desc = "Read PDF (tdf)", for = "unix" },
+	{ run = "fancy-cat %s1", block = true, desc = "Read PDF (fancy-cat)", for = "unix" },
+]
+doc-term = [
+	{ run = '"$HOME/.config/yazi/scripts/view-doc" %s1', block = true, desc = "Read as Markdown (markitdown + glow)", for = "unix" },
+]
+sheet-term = [
+	{ run = "vd %s1", block = true, desc = "Spreadsheet (visidata)", for = "unix" },
+]
+md-term = [
+	{ run = "glow -p %s1", block = true, desc = "Render Markdown (glow)", for = "unix" },
+]
+nvim = [
+	# $EDITOR is unset in fish, so yazi's default "edit" opener would fall back to vi.
+	{ run = "nvim %s", block = true, desc = "Neovim", for = "unix" },
+]
+html-term = [
+	{ run = "w3m %s1", block = true, desc = "Browse in terminal (w3m)", for = "unix" },
+]
+image-term = [
+	{ run = "clear; kitten icat --hold %s1", block = true, desc = "View image (kitty icat, any key to exit)", for = "unix" },
+]
+archive-term = [
+	{ run = "ouch list --tree %s1 | less -R", block = true, desc = "List contents (ouch)", for = "unix" },
+]
+hex-term = [
+	{ run = "hexyl %s1 | less -R", block = true, desc = "Hex dump (hexyl)", for = "unix" },
+]
+
+[open]
+prepend_rules = [
+	# Documents
+	{ url = "*.pdf",                       use = [ "pdf-term", "open", "reveal" ] },
+	{ url = "*.{docx,pptx}",               use = [ "doc-term", "open", "reveal" ] },
+	{ url = "*.{xlsx,csv,tsv,sqlite,db}",  use = [ "sheet-term", "nvim", "open", "reveal" ] },
+	{ url = "*.{md,markdown}",             use = [ "md-term", "nvim", "reveal" ] },
+	{ url = "*.{html,htm}",                use = [ "html-term", "nvim", "open" ] },
+	# Archives
+	{ url = "*.{zip,tar,gz,tgz,xz,zst,bz2,7z,rar}", use = [ "archive-term", "extract", "reveal" ] },
+	# Media (kitty icat can't draw SVG, so SVG goes to the editor/GUI instead)
+	{ url = "*.svg",                       use = [ "nvim", "open", "reveal" ] },
+	{ mime = "image/*",                    use = [ "image-term", "open", "reveal" ] },
+	{ mime = "video/*",                    use = [ "play-term", "play", "reveal" ] },
+	{ mime = "audio/*",                    use = [ "audio-term", "play", "reveal" ] },
+	# Text / code
+	{ mime = "text/*",                     use = [ "nvim", "reveal" ] },
+	{ mime = "application/{json,ndjson,javascript,toml,yaml,xml}", use = [ "nvim", "reveal" ] },
+	# Unknown binaries: GUI first (macOS may know the type), hex dump as an option
+	{ mime = "application/octet-stream",   use = [ "open", "hex-term", "reveal" ] },
+]
+
+[plugin]
+prepend_previewers = [
+	# Office / iWork: first page rendered by macOS Quick Look (plugins/quicklook.yazi)
+	{ url = "*.{docx,doc,pptx,ppt,xlsx,xls,rtf,pages,key,numbers}", run = "quicklook" },
+	# Markdown rendered by glow (official piper plugin, see package.toml)
+	{ url = "*.{md,markdown}", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"' },
+]

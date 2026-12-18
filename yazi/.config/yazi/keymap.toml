@@ -1,0 +1,14 @@
+# Custom keys, checked against yazi v26.9.1's default keymap.
+# prepend_keymap entries are matched before the defaults, so they win.
+
+[mgr]
+prepend_keymap = [
+	# Quit with the <Space> q chord instead of q.
+	{ on = [ "<Space>", "q" ], run = "quit", desc = "Quit the process" },
+	# Disable plain q. yazi has no noop command, so "arrow 0" (move by zero rows)
+	# stands in for "do nothing".
+	{ on = "q", run = "arrow 0", desc = "Disabled (quit is <Space> q)" },
+	# <Space> is now a chord prefix, which hides the default <Space> toggle,
+	# so selection moves to <Space> <Space>.
+	{ on = [ "<Space>", "<Space>" ], run = [ "toggle", "arrow 1" ], desc = "Toggle the current selection state" },
+]

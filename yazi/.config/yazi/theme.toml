@@ -1,0 +1,6 @@
+# Official Dracula flavor (installed via `ya pkg add yazi-rs/flavors:dracula`,
+# pinned in package.toml). It sets explicit hex colours, so the status bar stays
+# readable regardless of the terminal's ANSI palette.
+[flavor]
+dark  = "dracula"
+light = "dracula"

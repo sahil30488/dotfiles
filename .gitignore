@@ -1,0 +1,19 @@
+# macOS and Python clutter
+.DS_Store
+__pycache__/
+
+# Backups left next to configs
+*.bak
+*.backup-*
+
+# Generated or rewritten by programs, not by hand
+# accent.conf is written by wall/wall from the wallpaper; fish_variables is fish's own state
+kitty/.config/kitty/accent.conf
+fish/.config/fish/fish_variables
+karabiner/.config/karabiner/automatic_backups/
+
+# Yazi packages: restored by `ya pkg install` from package.toml.
+# quicklook.yazi is hand-written, so it stays tracked.
+yazi/.config/yazi/flavors/
+yazi/.config/yazi/plugins/*
+!yazi/.config/yazi/plugins/quicklook.yazi/

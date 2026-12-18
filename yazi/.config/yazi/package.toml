@@ -1,0 +1,9 @@
+[[plugin.deps]]
+use = "yazi-rs/plugins:piper"
+rev = "a2dbdf0"
+hash = "d1e0499cae5f3aeb628c267616d4b682"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:dracula"
+rev = "4c8d706"
+hash = "4879c0dfb12f728c92c09e8749728f6f"

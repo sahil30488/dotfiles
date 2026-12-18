@@ -1,0 +1,30 @@
+#!/bin/sh
+# Read an Office/ebook document in the terminal: markitdown -> Markdown -> glow pager.
+# Used by the "doc-term" opener in yazi.toml. Usage: view-doc FILE
+# Exit with a visible message instead of a blank screen if conversion fails.
+
+f="$1"
+tmp=$(mktemp -d -t view-doc) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+md="$tmp/doc.md"
+
+pause() { printf '\nPress Enter to return to yazi '; read -r _; }
+
+# markitdown is a uv tool (~/.local/bin); yazi may run without that on PATH.
+MARKITDOWN=$(command -v markitdown || echo "$HOME/.local/bin/markitdown")
+
+if ! "$MARKITDOWN" "$f" > "$md" 2> "$tmp/err"; then
+	echo "markitdown could not convert: $f"
+	tail -n 5 "$tmp/err"
+	pause
+	exit 1
+fi
+
+if ! grep -q '[^[:space:]]' "$md"; then
+	echo "No text found in: $f"
+	echo "(Scanned/image-only document? Use Shift+O -> Open to view it in the GUI app.)"
+	pause
+	exit 0
+fi
+
+exec glow -p "$md"

@@ -1,0 +1,87 @@
+
+# Command-line tools
+brew "git"
+brew "stow"        # symlinks ~/dotfiles packages into ~ (see ~/dotfiles/README.md)
+brew "gitleaks"    # secret scanner for the global pre-commit hook (~/dotfiles/git/hooks)
+brew "uv"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "jq"
+brew "htop"
+brew "tree"
+brew "gh"
+brew "neovim"
+brew "fish"
+brew "starship" 
+brew "lazygit"
+brew "yq"
+brew "yazi"
+brew "ffmpeg"    # yazi video thumbnails
+brew "mpv"       # in-terminal video playback from yazi (--vo=kitty)
+brew "poppler"     # yazi PDF previews (pdftoppm)
+brew "sevenzip"    # yazi archive previews (7zz)
+brew "resvg"       # yazi SVG previews
+brew "imagemagick" # yazi HEIC/AVIF/font previews
+brew "zoxide"      # yazi "z" directory jumping
+brew "glow"        # yazi: render markdown (preview + opener)
+brew "tdf"         # yazi: terminal PDF viewer (kitty graphics)
+brew "fancy-cat"   # yazi: alt terminal PDF viewer (evaluate vs tdf, keep one)
+brew "visidata"    # yazi: terminal spreadsheet for xlsx/csv/json/parquet/sqlite
+brew "w3m"         # yazi: terminal HTML viewer
+brew "ouch"        # yazi: list/extract archives
+brew "hexyl"       # yazi: hex viewer for binaries
+brew "lua"
+brew "repomix"
+brew "anomalyco/tap/opencode-v2", trusted: true
+brew "malpern/tap/sketchybar-toggle", trusted: true
+brew "node"
+
+# GUI applications
+cask "visual-studio-code"
+cask "google-chrome"
+cask "karabiner-elements"
+# AeroSpace is built from the fork ~/code/AeroSpace (branch feature/focus-mru: focus mru-next/mru-prev).
+# Re-enable this line once the feature is released upstream.
+# cask "nikitabobko/tap/aerospace", trusted: true
+cask "brave-browser"
+cask "vicinae"
+cask "kitty"
+cask "cursor"
+cask "opencode-desktop"
+cask "rustdesk"
+cask "tailscale-app"
+cask "android-studio"
+cask "claude-code"
+cask "antigravity"
+cask "antigravity-cli"
+cask "claude"
+cask "localsend"
+
+# Fonts
+# Add fonts here if needed
+cask "font-jetbrains-mono-nerd-font"
+cask 'sf-symbols' # Apple's vector icons for developers
+cask "font-awesome-terminal-fonts" # Terminal icons
+cask "font-fira-code-nerd-font"    # Nerd Font for code ligatures and icons
+cask "font-gohufont-nerd-font"     # Nerd Font
+cask "font-hack-nerd-font"         # Nerd Font
+cask "font-heavy-data-nerd-font"   # Nerd Font
+cask "font-powerline-symbols"      # Symbols for Powerline
+cask "font-sf-pro"                 # Apple's system font
+cask "font-sketchybar-app-font"    # Font for sketchybar icons
+
+# AeroSpace dev build (building from source)
+brew "bash"      # AeroSpace build scripts require bash >= 5 (macOS ships 3.2)
+brew "swiftly"   # Swift toolchain manager; AeroSpace pins its Swift version in .swift-version
+brew "mas"       # Mac App Store CLI, needed for the Xcode entry below
+mas "Xcode", id: 497799835
+mas "Amphetamine", id: 937984704
+
+#borders
+tap "FelixKratz/formulae",trusted:true
+brew "borders"
+
+##sketchy bar
+tap "FelixKratz/formulae"
+brew "sketchybar"
