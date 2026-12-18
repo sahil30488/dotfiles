@@ -9,7 +9,7 @@ return {
 	---@type blink.cmp.Config
 	opts = {
 		keymap = {
-			-- Same keys as the old nvim-cmp setup. <Tab> is deliberately left alone for Copilot.
+			-- Same keys as the old nvim-cmp setup.
 			preset = "none",
 			["<C-k>"] = { "select_prev", "fallback" },
 			["<C-j>"] = { "select_next", "fallback" },
