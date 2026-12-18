@@ -1,5 +1,8 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+	-- Pinned: the default branch is now `main`, a rewrite without `nvim-treesitter.configs`.
+	-- This config uses the (archived) master API; migrate before switching branches.
+	branch = "master",
 	event = { "BufReadPre", "BufNewFile" },
 	build = ":TSUpdate",
 	config = function()
