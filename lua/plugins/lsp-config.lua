@@ -65,12 +65,16 @@ return {
 
 		-- Shared defaults for every server: advertise blink.cmp's completion capabilities
 		-- (snippets, resolve, etc.) so servers send richer completion items.
+		-- positionEncodings: offer only UTF-16 so every server uses the same column units;
+		-- otherwise ruff picks UTF-8 while pyright uses UTF-16 on the same buffer.
 		vim.lsp.config("*", {
-			capabilities = require("blink.cmp").get_lsp_capabilities(),
+			capabilities = require("blink.cmp").get_lsp_capabilities({
+				general = { positionEncodings = { "utf-16" } },
+			}),
 		})
 
 		vim.lsp.config("graphql", {
-			filetypes = { "graphql", "gql", "svelte", "typescriptreact", "javascriptreact" },
+			filetypes = { "graphql", "svelte", "typescriptreact", "javascriptreact" },
 		})
 
 		vim.lsp.config("emmet_ls", {
