@@ -45,7 +45,7 @@ These apply in **every app**.
 
 | Action | Does |
 |---|---|
-| Move pointer to the top 10 px of the screen | reveals the native macOS menu bar (`sketchybar-toggle`) |
+| Move pointer to the top edge of the screen | reveals the native macOS menu bar; SketchyBar hides while it or its menus show (`helpers/menubar_watch.swift`) |
 | Click a workspace pill | switches to that workspace |
 | Click the clock | opens Calendar |
 | Click the volume | mute / unmute |

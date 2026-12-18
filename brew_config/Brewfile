@@ -34,7 +34,6 @@ brew "hexyl"       # yazi: hex viewer for binaries
 brew "lua"
 brew "repomix"
 brew "anomalyco/tap/opencode-v2", trusted: true
-brew "malpern/tap/sketchybar-toggle", trusted: true
 brew "node"
 
 # GUI applications
