@@ -84,3 +84,6 @@ brew "borders"
 ##sketchy bar
 tap "FelixKratz/formulae"
 brew "sketchybar"
+# Hides SketchyBar while the macOS menu bar or one of its menus is showing.
+# My own tool: https://github.com/sahil30488/sketchybar-menubar
+brew "sahil30488/tap/sketchybar-menubar", trusted: true, start_service: true

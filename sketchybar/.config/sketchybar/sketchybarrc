@@ -117,15 +117,7 @@ sketchybar --add bracket workspaces '/space\..*/' \
 sketchybar --update
 
 ##### Native menu bar on hover #####
-# macOS reveals its auto-hidden menu bar at the top edge; menubar_watch hides this bar
-# while that menu bar (or one of its menus) is showing. See helpers/menubar_watch.swift.
-# It is compiled on first run and again whenever the source changes.
-WATCH_SRC="$CONFIG_DIR/helpers/menubar_watch.swift"
-WATCH_BIN="$HOME/.cache/sketchybar/menubar_watch"
-if [ ! -x "$WATCH_BIN" ] || [ "$WATCH_SRC" -nt "$WATCH_BIN" ]; then
-  mkdir -p "$(dirname "$WATCH_BIN")"
-  swiftc -O "$WATCH_SRC" -o "$WATCH_BIN"
-fi
-# Kill any previous copy first: this file runs again on every reload.
-pkill -x menubar_watch 2>/dev/null
-"$WATCH_BIN" &
+# macOS reveals its auto-hidden menu bar at the top edge. sketchybar-menubar hides this
+# bar while that menu bar (or one of its menus) is showing. It runs as its own service,
+# not from this file, so reloads do not restart it:
+#   brew services start sketchybar-menubar   (the Brewfile does this with start_service)
