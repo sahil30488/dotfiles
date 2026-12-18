@@ -46,7 +46,7 @@ cask "karabiner-elements"
 cask "brave-browser"
 cask "vicinae"
 cask "kitty"
-cask "cursor"
+cask "grok-build-app"  # Cursor, renamed to "Grok Build" in 2026 (same app and settings)
 cask "opencode-desktop"
 cask "rustdesk"
 cask "tailscale-app"
