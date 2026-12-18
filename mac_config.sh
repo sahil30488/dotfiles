@@ -79,8 +79,14 @@ defaults write NSGlobalDomain PMPrintingExpandedStateForPrint2 -bool true
 defaults write com.apple.screencapture type -string "png"
 defaults write com.apple.screencapture disable-shadow -bool true
 
+# ── 7. Spaces ─────────────────────────────────────────────
 
-# ── 7. Apply changes ──────────────────────────────────────
+# Keep "Displays have separate Spaces" on (false means separate).
+# SketchyBar needs it; with it off, clicks on the bar never reach SketchyBar.
+# Takes effect after logging out and back in.
+defaults write com.apple.spaces spans-displays -bool false
+
+# ── 8. Apply changes ──────────────────────────────────────
 
 killall Dock 2>/dev/null || true
 killall Finder 2>/dev/null || true
