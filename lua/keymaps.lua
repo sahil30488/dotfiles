@@ -52,3 +52,8 @@ vim.api.nvim_set_keymap("n", "<C-Left>", ":vertical resize +2<CR>", { noremap = 
 -- Stay in indent mode
 vim.keymap.set("v", "<", "<gv", opts)
 vim.keymap.set("v", ">", ">gv", opts)
+
+-- Comment toggle via Neovim's built-in commenting (gc/gcc, since 0.10). remap so the
+-- built-in operator runs; a count before <leader>/ comments that many lines.
+vim.keymap.set("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment line" })
+vim.keymap.set("x", "<leader>/", "gc", { remap = true, desc = "Toggle comment selection" })

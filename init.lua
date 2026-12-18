@@ -1,5 +1,5 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
 		"clone",
@@ -12,17 +12,8 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
--- vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
--- 	signs = {
--- 		severity_limit = "Hint",
--- 	},
--- 	virtual_text = {
--- 		severity_limit = "Warning",
--- 	},
--- })
-
 require("vim-options")
-require("keymaps")
+require("keymaps") -- sets mapleader, so it must run before lazy loads plugin keymaps
 require("autocmds")
 require("lazy").setup("plugins", {
 	change_detection = {

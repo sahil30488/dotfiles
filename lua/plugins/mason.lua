@@ -1,20 +1,13 @@
+-- Mason installs external binaries (LSP servers, formatters, linters, CLIs).
+-- LSP servers are declared in lsp-config.lua (mason-lspconfig); everything else here.
 return {
 	"williamboman/mason.nvim",
+	lazy = false, -- puts Mason's bin dir on PATH at startup (conform, nvim-lint and treesitter need it)
 	dependencies = {
-		"williamboman/mason-lspconfig.nvim",
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 	},
 	config = function()
-		-- import mason
-		local mason = require("mason")
-
-		-- import mason-lspconfig
-		local mason_lspconfig = require("mason-lspconfig")
-
-		local mason_tool_installer = require("mason-tool-installer")
-
-		-- enable mason and configure icons
-		mason.setup({
+		require("mason").setup({
 			ui = {
 				icons = {
 					package_installed = "✓",
@@ -24,37 +17,16 @@ return {
 			},
 		})
 
-		mason_lspconfig.setup({
-			-- list of servers for mason to install
+		require("mason-tool-installer").setup({
 			ensure_installed = {
-				"ts_ls",
-				"html",
-				"cssls",
-				"tailwindcss",
-				"svelte",
-				"lua_ls",
-				"graphql",
-				"emmet_ls",
-				"prismals",
-				"pyright",
-				"clangd",
-			},
-			-- auto-install configured servers (with lspconfig)
-			automatic_installation = true, -- not the same as ensure_installed
-		})
-
-		mason_tool_installer.setup({
-			ensure_installed = {
-				"prettier", -- prettier formatter
+				"prettier", -- js/ts/css/html/json/yaml/markdown formatter
 				"stylua", -- lua formatter
-				"isort", -- python formatter
-				"black", -- python formatter
 				"eslint_d", -- js linter
-				"ruff",
 				"mypy",
 				"clang-format",
 				"shellcheck",
 				"shfmt",
+				"tree-sitter-cli", -- needed by nvim-treesitter (main) to build parsers
 			},
 		})
 	end,

@@ -1,8 +1,6 @@
+-- Auto close/rename HTML/JSX tags (uses treesitter)
 return {
-	{
-		"windwp/nvim-ts-autotag",
-		config = function()
-			require("nvim-ts-autotag").setup()
-		end,
-	},
+	"windwp/nvim-ts-autotag",
+	event = { "BufReadPre", "BufNewFile" },
+	opts = {},
 }
