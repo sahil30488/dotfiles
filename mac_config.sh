@@ -82,7 +82,7 @@ defaults write com.apple.screencapture disable-shadow -bool true
 # ── 7. Spaces ─────────────────────────────────────────────
 
 # Keep "Displays have separate Spaces" on (false means separate).
-# SketchyBar needs it; with it off, clicks on the bar never reach SketchyBar.
+# SketchyBar's setup docs say the bar only works properly with this on.
 # Takes effect after logging out and back in.
 defaults write com.apple.spaces spans-displays -bool false
 
