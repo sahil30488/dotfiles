@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SketchyBar config. Lives in ~/dotfiles/sketchybar; ~/.config/sketchybar is a symlink to it.
+# SketchyBar config. Lives in ~/dotfiles/sketchybar/.config/sketchybar; stow links ~/.config/sketchybar to it.
 # Runs as a launchd service: `brew services restart sketchybar` (auto-restarts if it crashes).
 # Reference: https://felixkratz.github.io/SketchyBar/
 

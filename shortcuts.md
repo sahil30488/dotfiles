@@ -2,13 +2,14 @@
 
 Custom shortcuts across the system, collected from the live configs (2026-12-18).
 Key names: **Alt** = Option (⌥), **Cmd** = ⌘, **Ctrl** = ⌃, **Shift** = ⇧.
+Every `~/.config/<app>` folder below is a stow symlink into `~/dotfiles/<app>/.config/<app>` (see README.md).
 
 | Layer | Config file |
 |---|---|
 | System remaps | `~/.config/karabiner/karabiner.json` (Karabiner-Elements) |
 | Window manager | `~/.config/aerospace/aerospace.toml` (AeroSpace, custom fork) |
-| Terminal | `~/dotfiles/kitty/kitty.conf` (`~/.config/kitty` is a symlink to it) |
-| Status bar | `~/dotfiles/sketchybar/` (symlinked from `~/.config/sketchybar`); window borders `~/dotfiles/borders/bordersrc` |
+| Terminal | `~/.config/kitty/kitty.conf` |
+| Status bar | `~/.config/sketchybar/`; window borders `~/.config/borders/bordersrc` |
 | Shell | `~/.config/fish/config.fish`, `~/.config/fish/functions/` |
 | File manager | `~/.config/yazi/keymap.toml` |
 | Editor | `~/.config/nvim/lua/keymaps.lua`, `~/.config/nvim/lua/plugins/*.lua` |
