@@ -121,3 +121,6 @@ sketchybar --update
 # bar while that menu bar (or one of its menus) is showing. It runs as its own service,
 # not from this file, so reloads do not restart it:
 #   brew services start sketchybar-menubar   (the Brewfile does this with start_service)
+# A reload or restart of SketchyBar shows this bar again without telling it, so tell it
+# here. Returns at once, and does nothing if sketchybar-menubar is not running.
+sketchybar-menubar --resync
