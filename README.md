@@ -57,6 +57,7 @@ The folders on the right are referenced by full path (for example `~/dotfiles/wa
 - **Edit configs in place.** `~/.config/kitty/kitty.conf` and `~/dotfiles/kitty/.config/kitty/kitty.conf` are the same file, so edit either one and commit from `~/dotfiles`.
 - **Add a new app:** `mkdir -p ~/dotfiles/<app>/.config && mv ~/.config/<app> ~/dotfiles/<app>/.config/ && cd ~/dotfiles && stow -t ~ <app>`
 - **Remove an app's links:** `stow -D -t ~ <app>`
+- **Fork a Claude Code chat into a side pane:** press `ctrl+shift+y` in a kitty pane running Claude Code. kitty's `claude-fork.sh` splits the pane and runs `claude --resume <session> --fork-session` there, without calling the model, so side questions don't grow the main chat's context. Press it inside a fork to go a level deeper. It needs `allow_remote_control` and `listen_on` in `kitty.conf`.
 - **Install Homebrew packages** by adding them to `brew_config/Brewfile`. `sync_brew.sh` installs *and removes* anything not declared there, so read it before running it.
 
 ## Git: global secret-scanning hook
