@@ -146,6 +146,7 @@ gaps.outer.right =      10
 	alt-i = 'workspace 8'
 	alt-o = 'workspace 9'
 	alt-p = 'workspace 10'
+	alt-m = 'workspace M' # music: YouTube Music always lives here (see on-window-detected below)
 
 	# Move focused window: Alt + 1 through 0
 	alt-1 = ['move-node-to-workspace 1', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
@@ -211,3 +212,10 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.apple.ActivityMonitor'
 run = 'layout floating'
+
+# YouTube Music (Brave web app) always opens in workspace M.
+# The id belongs to this Brave app install: if the app is removed and reinstalled, check it with
+# `aerospace list-apps --format '%{app-bundle-id} %{app-name}'`
+[[on-window-detected]]
+if.app-id = 'com.brave.Browser.app.cinhimbnkkaeohfgghhklpknlkffjgod'
+run = 'move-node-to-workspace M'
