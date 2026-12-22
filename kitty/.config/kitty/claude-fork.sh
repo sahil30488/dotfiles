@@ -87,6 +87,10 @@ read -r window_id session_id session_cwd <<<"$found"
 # Open the fork in a vertical split beside the window. The cwd must be the
 # session's own folder, because claude --resume looks the session up by
 # project directory.
+#
+# The split closes by itself when claude exits cleanly (/exit). If claude exits
+# with an error, the wrapper keeps the split open so the error can be read.
+# Inside sh -c, $0 is the claude path and $1 the session id.
 kitty @ launch \
   --type=window \
   --match "id:$window_id" \
@@ -94,5 +98,5 @@ kitty @ launch \
   --location=vsplit \
   --cwd "$session_cwd" \
   --title "fork" \
-  --hold \
-  "$claude_bin" --resume "$session_id" --fork-session >/dev/null
+  /bin/sh -c '"$0" --resume "$1" --fork-session || { status=$?; printf "\nclaude exited with status %s. Press Enter to close.\n" "$status"; read -r _; }' \
+  "$claude_bin" "$session_id" >/dev/null
