@@ -41,9 +41,12 @@ make_transparent()
 -- Auto-save when leaving insert mode (Esc, or the jj mapping in keymaps.lua).
 -- Only real, named, editable file buffers are written; terminals, prompts, neo-tree,
 -- scratch and read-only buffers are skipped. :update writes only if the buffer changed.
--- The write goes through BufWritePre, so conform's format_on_save also runs here.
+-- nested = true lets this write fire BufWritePre/BufWritePost like a typed :w, so conform's
+-- format_on_save, nvim-lint and other on-save hooks run. Without it, autocommands started
+-- from inside an autocommand are skipped and the file is saved unformatted.
 vim.api.nvim_create_autocmd("InsertLeave", {
 	group = vim.api.nvim_create_augroup("AutoSaveOnInsertLeave", { clear = true }),
+	nested = true,
 	callback = function(args)
 		local bo = vim.bo[args.buf]
 		if bo.buftype ~= "" or not bo.modifiable or bo.readonly or not bo.modified then
