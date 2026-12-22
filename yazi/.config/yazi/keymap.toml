@@ -11,4 +11,10 @@ prepend_keymap = [
 	# <Space> is now a chord prefix, which hides the default <Space> toggle,
 	# so selection moves to <Space> <Space>.
 	{ on = [ "<Space>", "<Space>" ], run = [ "toggle", "arrow 1" ], desc = "Toggle the current selection state" },
+	# The ; and : prompts are yazi's own input box, so they have none of fish's
+	# completion. ! opens a real interactive fish in the current folder instead;
+	# type exit to return. --block hands the terminal to fish until it exits.
+	# On exit, fish tells this yazi (found through $YAZI_ID) to cd to fish's last
+	# folder, so a cd inside the subshell carries back into yazi.
+	{ on = "!", run = '''shell --block -- fish -C 'function __yazi_follow --on-event fish_exit; ya emit cd "$PWD"; end' ''', desc = "Open an interactive fish shell here" },
 ]

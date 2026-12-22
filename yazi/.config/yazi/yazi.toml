@@ -55,6 +55,9 @@ hex-term = [
 
 [open]
 prepend_rules = [
+	# Folders: Enter opens the folder in Neovim. The built-in "*/" rule uses the
+	# "edit" opener, which falls back to vi because $EDITOR is unset in fish.
+	{ url = "*/",                          use = [ "nvim", "open", "reveal" ] },
 	# Documents
 	{ url = "*.pdf",                       use = [ "pdf-term", "open", "reveal" ] },
 	{ url = "*.{docx,pptx}",               use = [ "doc-term", "open", "reveal" ] },
