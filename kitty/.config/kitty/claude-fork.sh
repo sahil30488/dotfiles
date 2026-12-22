@@ -84,8 +84,9 @@ except (ValueError, KeyError, TypeError, OSError) as e:
 
 read -r window_id session_id session_cwd <<<"$found"
 
-# Same layout as the /side skill. The cwd must be the session's own folder,
-# because claude --resume looks the session up by project directory.
+# Open the fork in a vertical split beside the window. The cwd must be the
+# session's own folder, because claude --resume looks the session up by
+# project directory.
 kitty @ launch \
   --type=window \
   --match "id:$window_id" \
