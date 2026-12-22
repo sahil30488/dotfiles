@@ -241,6 +241,19 @@ Leader is **Space**.
 | In Telescope: `Ctrl+Q` | Send selected results to the quickfix list |
 | In neo-tree: `Backspace` / `.` / `H` / `/` | Up a folder / set root / toggle hidden / fuzzy find |
 
+### Telescope file browser (`Space o`, normal mode)
+
+| Keys | Does |
+|---|---|
+| `a` / `r` / `m` / `y` / `d` | Create / rename / move / copy / delete |
+| `o` | Open with the system app |
+| `p` / `` ` `` / `c` | Go to the parent folder / home / the cwd |
+| `cd` | Change Neovim's cwd to the current folder |
+| `f` / `h` / `s` | Toggle files ↔ folders / toggle hidden files / select all |
+| `Backspace` | Up a folder |
+| `/` | Start typing a search |
+| `PageUp` / `PageDown` | Scroll the preview |
+
 ### Editing and navigation
 
 | Keys | Does |
@@ -255,6 +268,8 @@ Leader is **Space**.
 | `<` / `>` (visual) | Indent and keep the selection |
 | `Enter` / `Backspace` (normal) | Grow / shrink treesitter selection |
 | `Space /` | Toggle comment |
+| `ys{motion}{char}` / `yss{char}` | Surround text / the whole line with `{char}` (nvim-surround) |
+| `ds{char}` / `cs{old}{new}` | Delete / change surrounding `{char}` |
 | `Space +` / `Space -` | Increment / decrement number |
 | `Space nh` | Clear search highlight |
 | `Space w` | Save all |
@@ -265,6 +280,8 @@ Leader is **Space**.
 | `Space l` | Lint file |
 | `Space t` | Toggle tag outline (Vista) |
 | `Space ?` | Show buffer keymaps (which-key) |
+| `Space G` | Lazygit in a floating window (snacks) |
+| `Space N` | Notification history (snacks) |
 | `Ctrl+\` | Toggle terminal |
 
 `s` on its own is disabled (it's the prefix for the split keys).
