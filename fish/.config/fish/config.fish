@@ -12,6 +12,8 @@ if status is-interactive
 
     starship init fish | source
     zoxide init fish | source
+    # Also make `cd` (and `cdi`) use zoxide; `z` and `zi` keep working.
+    zoxide init fish --cmd cd | source
 
     fzf --fish | source
     set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden --exclude .git'
