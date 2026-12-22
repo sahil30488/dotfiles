@@ -70,7 +70,17 @@ The folders on the right are referenced by full path (for example `~/dotfiles/wa
   | `ctrl+shift+=` / `ctrl+shift+-` | Grow / shrink the focused split. Font size moves to `cmd+=` / `cmd+-`. |
 
   Karabiner turns `ctrl+w` into `cmd+w` and blocks the real `cmd+w`, so `kitty.conf` binds the `cmd` versions. Split border colours come from the wallpaper accent through `wall/split_colours.py`: a pale tint for the focused split and a dark tint for the others.
-- **Install Homebrew packages** by adding them to `brew_config/Brewfile`. `sync_brew.sh` installs *and removes* anything not declared there, so read it before running it.
+- **Install Homebrew packages** by declaring them, then running `brew_config/sync_brew.sh`:
+  - Permanent tools go in `brew_config/Brewfile`.
+  - Packages for a temporary experiment go in `~/experiments/<name>/Brewfile`, outside this repo. Deleting that folder and running `sync` uninstalls them, unless another Brewfile still declares them.
+
+  | Command | What it does |
+  |---|---|
+  | `plan` | Dry run: what `sync` would install and uninstall, and what is outdated. `plan --without <name>` previews ending an experiment. |
+  | `sync` | Installs everything declared and uninstalls everything not declared in any Brewfile. Never upgrades. |
+  | `upgrade` | Upgrades outdated packages (pinned ones are skipped), then checks for broken library links |
+  | `clean` | Deletes old versions and download caches to free disk space |
+  | `status` | Lists experiments with their size and Homebrew packages |
 
 ## Git: global secret-scanning hook
 
