@@ -37,3 +37,25 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 	callback = make_transparent,
 })
 make_transparent()
+
+-- Auto-save when leaving insert mode (Esc, or the jj mapping in keymaps.lua).
+-- Only real, named, editable file buffers are written; terminals, prompts, neo-tree,
+-- scratch and read-only buffers are skipped. :update writes only if the buffer changed.
+-- The write goes through BufWritePre, so conform's format_on_save also runs here.
+vim.api.nvim_create_autocmd("InsertLeave", {
+	group = vim.api.nvim_create_augroup("AutoSaveOnInsertLeave", { clear = true }),
+	callback = function(args)
+		local bo = vim.bo[args.buf]
+		if bo.buftype ~= "" or not bo.modifiable or bo.readonly or not bo.modified then
+			return
+		end
+		if vim.api.nvim_buf_get_name(args.buf) == "" then
+			return
+		end
+		-- pcall so a failed write (e.g. permission denied) shows an error instead of a stack trace
+		local ok, err = pcall(vim.cmd, "silent update")
+		if not ok then
+			vim.notify("Auto-save failed: " .. err, vim.log.levels.ERROR)
+		end
+	end,
+})
