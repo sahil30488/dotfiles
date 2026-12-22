@@ -57,7 +57,18 @@ The folders on the right are referenced by full path (for example `~/dotfiles/wa
 - **Edit configs in place.** `~/.config/kitty/kitty.conf` and `~/dotfiles/kitty/.config/kitty/kitty.conf` are the same file, so edit either one and commit from `~/dotfiles`.
 - **Add a new app:** `mkdir -p ~/dotfiles/<app>/.config && mv ~/.config/<app> ~/dotfiles/<app>/.config/ && cd ~/dotfiles && stow -t ~ <app>`
 - **Remove an app's links:** `stow -D -t ~ <app>`
-- **Fork a Claude Code chat into a side pane:** press `ctrl+shift+y` in a kitty pane running Claude Code. kitty's `claude-fork.sh` splits the pane and runs `claude --resume <session> --fork-session` there, without calling the model, so side questions don't grow the main chat's context. Press it inside a fork to go a level deeper. It needs `allow_remote_control` and `listen_on` in `kitty.conf`.
+- **Fork a Claude Code chat into a side pane:** press `ctrl+shift+y` in a kitty pane running Claude Code. kitty's `claude-fork.sh` splits the pane and runs `claude --resume <session> --fork-session` there, without calling the model, so side questions don't grow the main chat's context. Press it inside a fork to go a level deeper. `/exit` in the fork closes its pane. The pane stays open only if Claude fails, so you can read the error. It needs `allow_remote_control` and `listen_on` in `kitty.conf`.
+- **kitty splits:**
+
+  | Key | Action |
+  |---|---|
+  | `cmd+enter` / `cmd+shift+enter` | New split beside / below, in the same folder |
+  | `ctrl+[` / `ctrl+]` | Previous / next split. kitty takes `ctrl+[`, so use the real Esc key for Escape. |
+  | `ctrl+w` | Close the focused split. It asks first if a command is running. The last split closes its tab. |
+  | `ctrl+shift+w` | Close the whole tab |
+  | `ctrl+shift+m` | Zoom the focused split and back |
+
+  Karabiner turns `ctrl+w` into `cmd+w` and blocks the real `cmd+w`, so `kitty.conf` binds the `cmd` versions. Split border colours come from the wallpaper accent through `wall/split_colours.py`: a pale tint for the focused split and a dark tint for the others.
 - **Install Homebrew packages** by adding them to `brew_config/Brewfile`. `sync_brew.sh` installs *and removes* anything not declared there, so read it before running it.
 
 ## Git: global secret-scanning hook
