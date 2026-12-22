@@ -1,6 +1,6 @@
 # Shortcuts cheat sheet
 
-Custom shortcuts across the system, collected from the live configs (2026-12-18).
+Custom shortcuts across the system, collected from the live configs (2026-12-18; kitty, Neovim and AeroSpace rechecked 2026-12-22).
 Key names: **Alt** = Option (⌥), **Cmd** = ⌘, **Ctrl** = ⌃, **Shift** = ⇧.
 Every `~/.config/<app>` folder below is a stow symlink into `~/dotfiles/<app>/.config/<app>` (see README.md).
 
@@ -91,6 +91,8 @@ Top letter row switches; number row sends the window.
 | **Go to** (`Alt+…`) | Q | W | E | R | T | Y | U | I | O | P |
 | **Send window** (`Alt+…`) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 0 |
 
+`Alt+M` goes to workspace **M** (music). YouTube Music always opens there.
+
 ### Launch apps
 
 | Keys | Does |
@@ -119,15 +121,19 @@ Finder, System Settings and Activity Monitor always open **floating**.
 
 | Keys | Does |
 |---|---|
-| `Ctrl+Shift+\` | Split side-by-side, in the current folder |
-| `Ctrl+Shift+'` | Split top/bottom, in the current folder |
+| `Cmd+Enter` or `Ctrl+Shift+\` | Split side-by-side, in the current folder |
+| `Cmd+Shift+Enter` or `Ctrl+Shift+'` | Split top/bottom, in the current folder |
 | `Ctrl+Shift+Enter` | New split (built-in; opens in `~`) |
 | `Ctrl+Shift+T` | New tab, in the current folder |
 | `Ctrl+Shift+M` | Zoom current split to full window / back |
+| `Ctrl+[` / `Ctrl+]` | Previous / next split. kitty takes `Ctrl+[`, so use the real `Esc` key for Escape |
 | `Ctrl+Shift+[` / `]` | Previous / next split (built-in) |
+| `Ctrl+Shift+=` / `Ctrl+Shift+-` | Grow / shrink the focused split |
 | `Ctrl+Shift+Left / Right` | Previous / next tab (built-in) |
 | `exit` or `Ctrl+D` (at the prompt) | Close the current split |
-| `Ctrl+W` | Close the whole tab, all its splits included (Karabiner sends Cmd+W) |
+| `Ctrl+W` | Close the focused split; asks first if a command is running. The last split closes its tab (Karabiner sends Cmd+W) |
+| `Ctrl+Shift+W` | Close the whole tab (Karabiner sends Cmd+Shift+W) |
+| `Ctrl+Shift+Y` | Fork the Claude Code session in this split into a new split (`claude-fork.sh`, see README) |
 
 Over `kitten ssh` (fish: `s`), new splits/tabs opened with the keys above connect to the same server.
 
@@ -158,8 +164,7 @@ Long commands (>15 s) send a macOS notification when they finish while the windo
 | `Cmd+C` / `Cmd+V` | Copy / paste |
 | `Cmd+Click` | Open link under the pointer |
 | `Cmd+=` / `Cmd+-` | Bigger / smaller font (default 14 pt) |
-| `Ctrl+Shift+A`, then `M` / `L` | Background more / less opaque |
-| `Ctrl+Shift+A`, then `1` / `D` | Fully opaque / back to default (0.85) |
+| `Cmd+Shift+=` / `Cmd+Shift+-` | Background more / less opaque, in steps of 0.1. Lasts until the window closes; the default is `background_opacity` (0.70) |
 | `Ctrl+Shift+F5` | Reload config (font, socket, title bar, Option key need a full restart) |
 | **Left** Option | acts as **Alt** inside kitty; right Option still types special characters |
 
@@ -241,6 +246,7 @@ Leader is **Space**.
 | Keys | Does |
 |---|---|
 | `jj` (insert mode) | Escape |
+| `Esc` or `jj` (leaving insert mode) | **Auto-saves** the file, like `:w` (formatting and linting run too) |
 | `0` / `1` | End of line (`$`) / first non-blank (`^`), **remapped** |
 | `Tab` / `Shift+Tab` | Next / previous buffer |
 | `Ctrl+H / J / K / L` | Move to split left / down / up / right |
@@ -281,7 +287,17 @@ Leader is **Space**.
 | `gp` | Preview definition in a float (goto-preview) |
 | `gq` | Close all preview floats |
 
-### Completion menu (nvim-cmp)
+### Git hunks (gitsigns)
+
+| Keys | Does |
+|---|---|
+| `]h` / `[h` | Next / previous changed hunk |
+| `Space Hp` | Preview hunk |
+| `Space Hs` | Stage hunk |
+| `Space Hr` | Reset hunk |
+| `Space Hb` | Blame line |
+
+### Completion menu (blink.cmp)
 
 | Keys | Does |
 |---|---|
@@ -289,21 +305,23 @@ Leader is **Space**.
 | `Ctrl+Space` | Show suggestions |
 | `Ctrl+E` | Close menu |
 | `Enter` | Confirm the selected item |
+| `Tab` | Accept the selected (or first) item; in a snippet, jump to the next placeholder |
+| `Shift+Tab` | Previous snippet placeholder |
 | `Ctrl+B / F` | Scroll docs, **blocked by AeroSpace** |
 
 ---
 
 ## Known conflicts
 
-Found while collecting this list; none are fixed yet.
+Found while collecting this list.
 
 | Key | Wanted by | Taken by | Effect |
 |---|---|---|---|
 | `Ctrl+T` | fzf file picker (fish) | AeroSpace (new kitty) | fzf's `Ctrl+T` never fires |
-| `Ctrl+F`, `Ctrl+B` | Vim page down/up; nvim-cmp doc scroll | AeroSpace (yazi, Brave) | Those Vim/cmp keys never fire |
-| `Ctrl+W` | Shell: delete word back; Vim: `Ctrl+W` window commands | Karabiner (→ Cmd+W) | Closes the kitty window instead |
-| `Ctrl+Shift+W` | kitty: close split (built-in) | Karabiner's Ctrl+W rule (`"optional": ["any"]` → Cmd+Shift+W) | Closes the **whole kitty window**, all tabs |
-| `gp` | gitsigns hunk preview | goto-preview | `gp` previews the definition; gitsigns' hunk preview is shadowed |
+| `Ctrl+F`, `Ctrl+B` | Vim page down/up; blink.cmp doc scroll | AeroSpace (yazi, Brave) | Those Vim/cmp keys never fire |
+| `Ctrl+W` | Shell: delete word back; Vim: `Ctrl+W` window commands | Karabiner (→ Cmd+W) | Closes the kitty split instead (kitty maps Cmd+W to that) |
+
+Fixed since: `Ctrl+Shift+W` used to close the whole kitty window, and now closes the tab (kitty maps Cmd+Shift+W). gitsigns' hunk preview moved off `gp` to `Space Hp`.
 
 AeroSpace bindings are global hotkeys, and the Karabiner rule has no per-app condition, so both
 win over every app. Typical fixes: move the AeroSpace launchers to `Alt+Shift+…`, and limit the
