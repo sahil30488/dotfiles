@@ -51,10 +51,10 @@ sketchybar --add item mode left \
                  script="$PLUGIN_DIR/mode.sh" \
            --subscribe mode aerospace_mode_change
 
-##### Workspaces 1-10 (match persistent-workspaces in aerospace.toml) #####
+##### Workspaces 1-10 (match persistent-workspaces in aerospace.toml) and M (music) #####
 # Created statically so the bar works even if it starts before AeroSpace at login.
 # Empty, unfocused workspaces are hidden; each shows icons of its apps.
-for sid in 1 2 3 4 5 6 7 8 9 10; do
+for sid in 1 2 3 4 5 6 7 8 9 10 M; do
   sketchybar --add item space.$sid left \
              --set space.$sid \
                    icon="$sid" \
