@@ -67,6 +67,7 @@ The folders on the right are referenced by full path (for example `~/dotfiles/wa
   | `ctrl+w` | Close the focused split. It asks first if a command is running. The last split closes its tab. |
   | `ctrl+shift+w` | Close the whole tab |
   | `ctrl+shift+m` | Zoom the focused split and back |
+  | `ctrl+shift+=` / `ctrl+shift+-` | Grow / shrink the focused split. Font size moves to `cmd+=` / `cmd+-`. |
 
   Karabiner turns `ctrl+w` into `cmd+w` and blocks the real `cmd+w`, so `kitty.conf` binds the `cmd` versions. Split border colours come from the wallpaper accent through `wall/split_colours.py`: a pale tint for the focused split and a dark tint for the others.
 - **Install Homebrew packages** by adding them to `brew_config/Brewfile`. `sync_brew.sh` installs *and removes* anything not declared there, so read it before running it.
